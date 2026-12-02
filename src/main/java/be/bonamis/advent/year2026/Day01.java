@@ -3,7 +3,6 @@ package be.bonamis.advent.year2026;
 import be.bonamis.advent.TextDaySolver;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.InputStream;
 import java.util.*;
@@ -38,7 +37,7 @@ public class Day01 extends TextDaySolver {
             return new Input(lineList);
         }
 
-        public long multiplyMostCommons(@NonNull Comparator<IdCount> comp) {
+        public long multiplyMostCommons(Comparator<IdCount> comp) {
             List<IdCount> idCounts = idCounts(comp);
             log.info("multiplyMostCommons idCounts: {}", idCounts);
             return (long) idCounts.get(0).id * idCounts.get(1).id * idCounts.get(2).id;
