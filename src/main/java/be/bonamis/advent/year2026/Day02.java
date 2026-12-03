@@ -3,7 +3,6 @@ package be.bonamis.advent.year2026;
 import be.bonamis.advent.TextDaySolver;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.InputStream;
 import java.util.Comparator;
