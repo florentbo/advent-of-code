@@ -133,6 +133,14 @@
                 <configuration>
                     <mainClass>be.bonamis.advent.DayDataRetriever</mainClass>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>fetch-codes</id>
+                        <configuration>
+                            <mainClass>be.bonamis.advent.DayCodeRetriever</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
