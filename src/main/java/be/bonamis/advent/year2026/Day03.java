@@ -6,9 +6,7 @@ import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Stream;
+import java.util.*;
 
 @Slf4j
 @Getter
@@ -64,16 +62,7 @@ public class Day03 extends TextDaySolver {
                     this.second.row - this.first.row);
         }
 
-        /*
-        LozengeDimensions rotated(){
-                return new LozengeDimensions(height, -width);
-            }
-         */
-
         List<Cell> otherLozengeSides() {
-            /*
-            new LozengeDimensions(height, -width)
-             */
             var rotatedWidth = lozengeDimensions().height();
             var rotatedHeight = -lozengeDimensions().width();
             log.debug("rotatedWidth={}, rotatedHeight={}", rotatedWidth, rotatedHeight);
@@ -86,11 +75,6 @@ public class Day03 extends TextDaySolver {
             return List.of(rotatedFirst, rotatedSecond);
         }
 
-        /*
-        15:05:34.892 [main] DEBUG be.bonamis.advent.year2026.Day03 - [Cell[column=1, row=0],
-        Cell[column=4, row=1], Cell[column=0, row=3], Cell[column=3, row=4]]
-
-         */
     }
 
     @Override
@@ -103,10 +87,7 @@ public class Day03 extends TextDaySolver {
                 .flatMap(cell -> trees.stream().map(cell2 -> SquareSide.of(cell, cell2)))
                 .filter(side -> isAtTheRightSide(side.first, side.second));
         //sides.forEach(cell -> log.info("side; {}, others: {}", cell, cell.otherSides()));
-        var brol = sides.filter(side -> {
-            List<Cell> otherSides = side.otherSides();
-            return trees.contains(otherSides.get(0)) && trees.contains(otherSides.get(1));
-        });
+        var brol = sides.filter(side -> new HashSet<>(trees).containsAll(side.otherSides()));
 
         return brol.count();
     }
@@ -130,13 +111,6 @@ public class Day03 extends TextDaySolver {
             //Cell attempt = otherSides.get(0);
 
             return otherSides.stream().map(attempt -> SquareSide.of(cell, attempt));
-
-            /*log.debug("another cell {}", attempt);
-            var squareSide = SquareSide.of(cell, attempt);
-            var dim = squareSide.lozengeDimensions();
-            log.debug("dim {}", dim);
-            log.debug("squareSide otherLozengeSides {}", squareSide.otherLozengeSides());
-            return null;*/
         });
 
         long count = brol.filter(squareSide -> {
@@ -145,7 +119,7 @@ public class Day03 extends TextDaySolver {
             log.debug("dim {}", dim);
             List<Cell> otherSides = squareSide.otherLozengeSides();
             log.debug("squareSide otherLozengeSides {}", otherSides);
-            return trees.contains(otherSides.get(0)) && trees.contains(otherSides.get(1));
+            return new HashSet<>(trees).containsAll(otherSides);
         }).count();
         log.debug("count {}", count);
 
