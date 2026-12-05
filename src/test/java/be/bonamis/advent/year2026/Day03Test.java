@@ -50,8 +50,11 @@ class Day03Test {
 
     @ParameterizedTest
     @CsvSource({
+            "2026_03_02_code.txt, 1",
             "2026_03_03_code.txt, 1",
-            "2026_03_14_code.txt, 1"
+            "2026_03_14_code.txt, 1",
+            "2026_03_15_code.txt, 1",
+            "2026_03_16_code.txt, 1"
     })
     void countsPart2SquaresInSample(String filename, long expectedCount) {
         var input = Day03Test.class.getResourceAsStream("/2026/03/" + filename);
