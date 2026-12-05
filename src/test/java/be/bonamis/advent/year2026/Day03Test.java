@@ -47,4 +47,17 @@ class Day03Test {
         var day = new Day03(input);
         assertThat(day.solvePart01()).isEqualTo(expectedCount);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "2026_03_03_code.txt, 1",
+            "2026_03_14_code.txt, 1"
+    })
+    void countsPart2SquaresInSample(String filename, long expectedCount) {
+        var input = Day03Test.class.getResourceAsStream("/2026/03/" + filename);
+        assertThat(input).as("Day 03 fixture %s", filename).isNotNull();
+
+        var day = new Day03(input);
+        assertThat(day.solvePart02()).isEqualTo(expectedCount);
+    }
 }
