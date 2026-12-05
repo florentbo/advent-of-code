@@ -6,7 +6,10 @@ import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.InputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Slf4j
 @Getter
@@ -80,6 +83,7 @@ public class Day03 extends TextDaySolver {
     @Override
     public long solvePart01() {
         List<Cell> trees = treePositions();
+        Set<Cell> treeSet = new HashSet<>(trees);
         log.debug("{}", trees);
         //Cell cell1 = trees.get(0);
         var sides = trees
@@ -87,7 +91,10 @@ public class Day03 extends TextDaySolver {
                 .flatMap(cell -> trees.stream().map(cell2 -> SquareSide.of(cell, cell2)))
                 .filter(side -> isAtTheRightSide(side.first, side.second));
         //sides.forEach(cell -> log.info("side; {}, others: {}", cell, cell.otherSides()));
-        var brol = sides.filter(side -> new HashSet<>(trees).containsAll(side.otherSides()));
+        var brol = sides.filter(side -> {
+            List<Cell> otherSides = side.otherSides();
+            return treeSet.containsAll(otherSides);
+        });
 
         return brol.count();
     }
@@ -99,6 +106,7 @@ public class Day03 extends TextDaySolver {
     @Override
     public long solvePart02() {
         List<Cell> trees = treePositions();
+        Set<Cell> treeSet = new HashSet<>(trees);
         for (Cell tree : trees) {
             log.debug("{}", tree);
         }
@@ -119,7 +127,7 @@ public class Day03 extends TextDaySolver {
             log.debug("dim {}", dim);
             List<Cell> otherSides = squareSide.otherLozengeSides();
             log.debug("squareSide otherLozengeSides {}", otherSides);
-            return new HashSet<>(trees).containsAll(otherSides);
+            return treeSet.containsAll(otherSides);
         }).count();
         log.debug("count {}", count);
 
