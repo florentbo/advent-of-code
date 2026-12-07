@@ -1,0 +1,47 @@
+package be.bonamis.advent.year2026;
+
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class Day07Test {
+
+    private static final String INPUT = """
+            A is at 10606,13707
+            B is +17,-161 from A
+            C is -91,+60 from D
+            E is at 10379,13888
+            G is +0,-0 from H
+            SHOVEL is between F and C
+            F is at 9960,13817
+            D is between E and B
+            """;
+
+    @Test
+    void parsesInstructionsAsAnUnorderedSet() {
+        Set<Day07.Instruction> instructions =
+                Day07.Input.of(INPUT).instructions();
+        assertThat(instructions)
+                .containsExactlyInAnyOrder(
+                        Day07.Instruction.at("A", 10606, 13707),
+                        Day07.Instruction.from("B", 17, -161, "A"),
+                        Day07.Instruction.from("C", -91, 60, "D"),
+                        Day07.Instruction.at("E", 10379, 13888),
+                        Day07.Instruction.from("G", 0, 0, "H"),
+                        Day07.Instruction.between("SHOVEL", "F", "C"),
+                        Day07.Instruction.at("F", 9960, 13817),
+                        Day07.Instruction.between("D", "E", "B"));
+    }
+
+    @Test
+    void runsThroughTheDayInputStreamConstructor() {
+        var solver = new Day07(new ByteArrayInputStream(INPUT.getBytes(StandardCharsets.UTF_8)));
+
+        assertThat(solver.solvePart01()).isZero();
+        assertThat(solver.solvePart02()).isZero();
+    }
+}
