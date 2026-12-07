@@ -4,8 +4,7 @@ import be.bonamis.advent.TextDaySolver;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.InputStream;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Slf4j
 public class Day07 extends TextDaySolver {
@@ -45,6 +44,37 @@ public class Day07 extends TextDaySolver {
 
     public record Input(Set<Instruction> instructions) {
 
+        public Position positionOf(String name) {
+            var byName = new HashMap<String, Instruction>();
+            instructions.forEach(instruction -> byName.put(instructionName(instruction), instruction));
+            return positionOf(name, byName, new HashMap<>());
+        }
+
+        private static Position positionOf(
+                String name, Map<String, Instruction> instructions, Map<String, Position> positions) {
+            if (positions.containsKey(name)) {
+                return positions.get(name);
+            }
+
+            Position position = switch (instructions.get(name)) {
+                case Instruction.At at -> new Position(at.x(), at.y());
+                case Instruction.From from -> positionOf(from.reference(), instructions, positions)
+                        .add(from.dx(), from.dy());
+                case Instruction.Between between -> positionOf(between.first(), instructions, positions)
+                        .midpoint(positionOf(between.second(), instructions, positions));
+            };
+            positions.put(name, position);
+            return position;
+        }
+
+        private static String instructionName(Instruction instruction) {
+            return switch (instruction) {
+                case Instruction.At at -> at.name();
+                case Instruction.From from -> from.name();
+                case Instruction.Between between -> between.name();
+            };
+        }
+
         public static Input of(String input) {
             return of(input.lines().toList());
         }
@@ -75,9 +105,20 @@ public class Day07 extends TextDaySolver {
         }
     }
 
+    public record Position(long x, long y) {
+        Position add(long dx, long dy) {
+            return new Position(x + dx, y + dy);
+        }
+
+        Position midpoint(Position other) {
+            return new Position((x + other.x) / 2, (y + other.y) / 2);
+        }
+    }
+
     @Override
     public long solvePart01() {
-        log.info("solve part01 instructions: {}", input.instructions.size());
+        Position shovel = input.positionOf("SHOVEL");
+        log.info("solve part01 SHOVEL position: {},{}", shovel.x(), shovel.y());
 
         return 0;
     }

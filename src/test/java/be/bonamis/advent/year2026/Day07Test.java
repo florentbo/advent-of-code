@@ -38,6 +38,30 @@ class Day07Test {
     }
 
     @Test
+    void findsTheCoordinatesGivenDirectly() {
+        assertThat(Day07.Input.of(INPUT).positionOf("A"))
+                .isEqualTo(new Day07.Position(10606, 13707));
+    }
+
+    @Test
+    void appliesAnOffsetFromAnotherPosition() {
+        assertThat(Day07.Input.of(INPUT).positionOf("B"))
+                .isEqualTo(new Day07.Position(10623, 13546));
+    }
+
+    @Test
+    void findsTheMidpointBetweenTwoPositions() {
+        assertThat(Day07.Input.of(INPUT).positionOf("D"))
+                .isEqualTo(new Day07.Position(10501, 13717));
+    }
+
+    @Test
+    void findsTheShovelPositionThroughTheInstructionSet() {
+        assertThat(Day07.Input.of(INPUT).positionOf("SHOVEL"))
+                .isEqualTo(new Day07.Position(10185, 13797));
+    }
+
+    @Test
     void runsThroughTheDayInputStreamConstructor() {
         var solver = new Day07(new ByteArrayInputStream(INPUT.getBytes(StandardCharsets.UTF_8)));
 
