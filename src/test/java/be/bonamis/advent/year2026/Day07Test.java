@@ -61,9 +61,21 @@ class Day07Test {
                 .isEqualTo(new Day07.Position(10185, 13797));
     }
 
+    private static final String PART_TWO_CLUES = """
+            A is between X and Y
+            Y is +6,+8 from X
+            """;
+
+    @Test
+    void findsXByCombiningClues() {
+        assertThat(Day07.Input.of(INPUT + PART_TWO_CLUES).positionFromEquations())
+                .isEqualTo(new Day07.Position(10603, 13703));
+    }
+
     @Test
     void runsThroughTheDayInputStreamConstructor() {
-        var solver = new Day07(new ByteArrayInputStream(INPUT.getBytes(StandardCharsets.UTF_8)));
+        var solver = new Day07(new ByteArrayInputStream(
+                (INPUT + "X is at 10603,13703\n").getBytes(StandardCharsets.UTF_8)));
 
         assertThat(solver.solvePart01()).isZero();
         assertThat(solver.solvePart02()).isZero();
